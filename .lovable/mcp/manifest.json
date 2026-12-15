@@ -5,7 +5,11 @@
   "auth": {
     "type": "oauth",
     "issuer": "https://epfqzoniyldpktyyyaxv.supabase.co/auth/v1",
-    "resource": "https://epfqzoniyldpktyyyaxv.supabase.co/functions/v1/mcp"
+    "resource": "https://epfqzoniyldpktyyyaxv.supabase.co/functions/v1/mcp",
+    "resource_name": "Johnson Portfolio MCP",
+    "accepted_audiences": [
+      "authenticated"
+    ]
   },
   "mcp": {
     "server": {
