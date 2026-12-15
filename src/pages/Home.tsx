@@ -85,7 +85,7 @@ const featuredProjects = [
     description:
       "Modern event management and registration web platform built for Money Pechu Events, featuring interactive event schedules, registration flows, and mobile UX.",
     tags: ["React", "TypeScript", "Tailwind CSS", "Event UX", "Live Site"],
-    liveUrl: "https://moneypechuevents.netlify.app/",
+    liveUrl: "https://aionion-event-helper.lovable.app/",
     githubUrl: "https://github.com/Johnrebu/event-companion",
     highlights: ["Event registration flows", "Interactive agenda", "Mobile-optimized UX"],
   },
@@ -96,7 +96,7 @@ const featuredProjects = [
     description:
       "Full catering business web portal featuring service menu showcases, event package booking, interactive galleries, and instant client query workflows.",
     tags: ["Full-Stack", "React", "Custom UI", "Catering UX", "Live Site"],
-    liveUrl: "https://rebekhacaterers.online/",
+    liveUrl: "https://rebekha-catering-website.vercel.app/",
     githubUrl: "https://github.com/Johnrebu/rebekha-catering-website",
     highlights: ["Interactive menu showcase", "Event query booking", "Responsive mobile UX"],
   },

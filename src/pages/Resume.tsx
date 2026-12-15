@@ -55,7 +55,7 @@ const selectedProjects = [
     summary:
       "Event-focused web app with interactive planning flows, responsive UI, and registration workflow for live attendee operations.",
     github: "https://github.com/Johnrebu/event-companion",
-    live: "https://moneypechuevents.netlify.app/",
+    live: "https://aionion-event-helper.lovable.app/",
     tech: ["React", "JavaScript", "CSS3", "REST APIs"],
   },
   {
@@ -63,7 +63,7 @@ const selectedProjects = [
     summary:
       "Commercial catering business platform designed for brand presentation, menu exploration, inquiry funnel, and high conversion.",
     github: "https://github.com/Johnrebu/rebekha-catering-website",
-    live: "https://rebekhacaterers.online/",
+    live: "https://rebekha-catering-website.vercel.app/",
     tech: ["WordPress", "Custom Theme", "SEO", "Responsive Design"],
   },
   {
