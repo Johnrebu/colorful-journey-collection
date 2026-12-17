@@ -1,3 +1,5 @@
+import moneyCapture from '@/assets/money-pechu-live.asset.json';
+import aionionCapture from '@/assets/aionion-capital-live.asset.json';
 import { Code2, Globe2, Layers3 } from "lucide-react";
 export const techCategories = [
   {
@@ -91,3 +93,35 @@ export const journey = {
   story: [{ title: "Educator Background", text: "9+ years of science teaching shaped clear communication, empathetic problem solving, and structured thinking." }, { title: "Full-Stack Transition", text: "Completed intensive full-stack Python training in 2024. A new discipline, the same curiosity." }, { title: "Full-Stack Delivery", text: "Building modern React and Python applications, from the first interaction to the systems behind it." }],
   discovery: [{ title: "My story", category: "Story", to: "/about", detail: "From science classrooms to software." }, { title: "Biography", category: "Story", to: "/bio", detail: "The people, places and ideas behind the work." }, { title: "Project collection", category: "Projects & CRM", to: "/projects", detail: "Client platforms, experiments and live builds." }, { title: "AI video gallery", category: "AI Videos & Channels", to: "/ai-videos", detail: "Generative storytelling and creative automation." }, { title: "Wikipedia-style profile", category: "Wiki & Resume", to: "/wikipedia", detail: "An encyclopedic view of my journey." }, { title: "Professional resume", category: "Wiki & Resume", to: "/resume", detail: "Experience, qualifications and PDF download." }, { title: "Chennai services", category: "Services", to: "/chennai-services", detail: "Local React and full-stack development." }, { title: "Services & packages", category: "Services", to: "/services", detail: "Web, mobile and custom engagements." }],
 };
+
+export const digitalJourney = {
+  hero: { wordmark: 'JOHNSON.', headline: ['BUILDING BEYOND', 'THE ORDINARY.'], role: 'Full-Stack Developer | Creative Technologist | Digital Problem Solver', description: 'I build digital experiences that turn ideas into meaningful solutions through technology, creativity and innovation.' },
+  chapters: [
+    { title: 'The Science Chapter', label: 'FOUNDATIONS', text: 'Nine years teaching Chemistry and Science. A classroom taught me how to solve problems, communicate clearly, and make complex ideas feel simple.' },
+    { title: 'Discovering Technology', label: 'A NEW DIRECTION', text: 'Curiosity became a career change. I transitioned into software development and studied Python Full Stack Development.' },
+    { title: 'Becoming a Builder', label: 'FROM IDEAS TO SYSTEMS', text: 'Frontend, backend, APIs and databases. I began connecting the pieces to create complete, meaningful web experiences.' },
+    { title: 'Creative Technology', label: 'BEYOND THE CODE', text: 'Today, the exploration continues through AI tools, automation, video production and interactive digital experiences.' },
+  ],
+  interests: ['Engineering & Development', 'Systems & Integrations', 'AI & Creative Technology'],
+  technologies: [
+    { name: 'Frontend', label: 'THE EXPERIENCE', tools: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS'], description: 'Interfaces that translate an idea into something people can see, use and enjoy.' },
+    { name: 'Backend', label: 'THE ENGINE', tools: ['Node.js', 'Python', 'Django', 'FastAPI'], description: 'The application logic and APIs that connect the visible experience to the systems behind it.' },
+    { name: 'Database', label: 'THE FOUNDATION', tools: ['SQL', 'Lovable Cloud', 'Prisma'], description: 'Structured information, connected data and a dependable foundation for an application.' },
+    { name: 'Creative Technology', label: 'THE POSSIBILITIES', tools: ['AI', 'Automation', 'Video Production', 'API Integration'], description: 'Exploring new ways to tell stories, connect tools and turn repetitive work into useful workflows.' },
+  ],
+  process: [
+    { title: 'Idea', text: 'Understanding the problem.' },
+    { title: 'Design', text: 'Planning the digital experience.' },
+    { title: 'Build', text: 'Developing frontend and backend.' },
+    { title: 'Integrate', text: 'Connecting APIs and databases.' },
+    { title: 'Launch', text: 'Deploying and optimizing the final experience.' },
+  ],
+  creative: ['AI-powered content creation', 'AI video production', 'Workflow automation', 'Software & API integrations', 'Digital experiences', 'Creative technology'],
+  sections: [{ id: 'surface', label: 'Home' }, { id: 'world', label: 'World' }, { id: 'my-journey', label: 'Journey' }, { id: 'technologies', label: 'Technologies' }, { id: 'work', label: 'Projects' }, { id: 'process', label: 'Process' }, { id: 'beyond', label: 'Beyond' }, { id: 'contact', label: 'Contact' }],
+};
+
+export const cinematicProjects = [
+  { ...featuredProjects[0], image: moneyCapture.url, imageAlt: 'Actual Money Pechu Events website — Corona Creative Solutions homepage', contribution: 'Event schedules, registration flows and mobile interface.', placeholder: '' },
+  { ...featuredProjects[4], image: '', imageAlt: '', contribution: 'Brand website, menus and outlet discovery experience.', placeholder: 'Actual website screenshot to be supplied' },
+  { id: 'aionion-capital', title: 'Aionion Capital', category: 'Corporate financial services', description: 'Corporate financial-services website and digital experience.', tags: ['Corporate Website', 'Digital Experience'], liveUrl: 'https://www.aionioncapital.com/', githubUrl: '', image: aionionCapture.url, imageAlt: 'Actual Aionion Capital website showing its investment platform and financial services', contribution: '', placeholder: '' },
+];

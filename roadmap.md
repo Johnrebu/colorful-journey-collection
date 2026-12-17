@@ -1,4 +1,5 @@
 # Current work
-- [x] Build six homepage scenes, progress navigation and preloader.
-- [x] Preserve portfolio projects, story, channels and services discovery.
-- [x] Verify desktop, mobile, reduced motion and navigation; commit changes.
+- [ ] Recompose eight cinematic scenes and minimal section navigation.
+- [ ] Add genuine project screenshots where available; label missing visuals and preserve existing links.
+- [ ] Verify desktop, mobile, reduced motion, keyboard controls and route cleanup; save changes.
+- [ ] Connect the confirmed Aionion Capital website and capture its real screenshot.
