@@ -51,7 +51,7 @@ const Header = ({ profileImageUrl, darkMode, toggleDarkMode }: HeaderProps) => {
 
         <DesktopNav darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <motion.button
             onClick={toggleDarkMode}
             type="button"

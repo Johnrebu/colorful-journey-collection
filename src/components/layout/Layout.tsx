@@ -1,4 +1,5 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useTheme } from "../ThemeProvider";
 import Header from "./Header";
@@ -10,6 +11,7 @@ import { Toaster } from "sonner";
 const profileImageUrl = "/profile-photo.jpg";
 
 const Layout = () => {
+  const isJourney = useLocation().pathname === "/";
   const { theme, toggleTheme } = useTheme();
   const darkMode = theme === "dark";
 
@@ -26,7 +28,7 @@ const Layout = () => {
 
       <Header profileImageUrl={profileImageUrl} darkMode={darkMode} toggleDarkMode={toggleTheme} />
 
-      <main className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 md:pb-10 pt-28 sm:px-6 lg:px-8">
+      <main className={isJourney ? "relative z-10 w-full" : "relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 md:pb-10 pt-28 sm:px-6 lg:px-8"}>
         <AnimatedRoutes />
       </main>
 

@@ -10,7 +10,7 @@ interface DesktopNavProps {
 
 const DesktopNav = ({ darkMode, toggleDarkMode }: DesktopNavProps) => {
   return (
-    <div className="hidden items-center gap-1 md:flex">
+    <div className="hidden items-center gap-0 xl:flex whitespace-nowrap">
       <NavLink to="/">Home</NavLink>
       <NavLink to="/about">About</NavLink>
       <NavLink to="/bio">Bio</NavLink>
