@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useTheme } from "../ThemeProvider";
 import Header from "./Header";
-import JourneyHeader from "../home/stack-journey/JourneyHeader";
 import AnimatedRoutes from "./AnimatedRoutes";
 import ScrollToTop from "./ScrollToTop";
 import ChatWidget from "../chat/ChatWidget";
@@ -27,7 +26,7 @@ const Layout = () => {
     >
       <Toaster position="top-right" richColors closeButton />
 
-      {isJourney ? <JourneyHeader /> : <Header profileImageUrl={profileImageUrl} darkMode={darkMode} toggleDarkMode={toggleTheme} />}
+      <Header profileImageUrl={profileImageUrl} darkMode={darkMode} toggleDarkMode={toggleTheme} />
 
       <main className={isJourney ? "relative z-10 w-full" : "relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 md:pb-10 pt-28 sm:px-6 lg:px-8"}>
         <AnimatedRoutes />

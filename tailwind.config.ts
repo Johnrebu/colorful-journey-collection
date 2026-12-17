@@ -75,9 +75,6 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			fontFamily: {
-                sora: ['Sora', 'sans-serif'],
-                inter: ['Inter', 'sans-serif'],
-                technical: ['JetBrains Mono', 'monospace'],
 				sans: ['SF Pro Display', 'system-ui', 'sans-serif'],
 				serif: ['SF Pro Text', 'Georgia', 'serif'],
 				arial: ['Arial', 'sans-serif'],
