@@ -67,6 +67,12 @@
     overflow-x: hidden;
   }
 
+  /* Clip sideways overflow without creating a scroll container above the resume toolbar. */
+  html:has([data-resume-page]),
+  body:has([data-resume-page]) {
+    overflow-x: clip;
+  }
+
   h1,
   h2,
   h3,

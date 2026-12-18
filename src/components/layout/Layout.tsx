@@ -11,13 +11,14 @@ import { Toaster } from "sonner";
 const profileImageUrl = "/profile-photo.jpg";
 
 const Layout = () => {
-  const isJourney = useLocation().pathname === "/";
+  const { pathname } = useLocation();
+  const isJourney = pathname === "/";
   const { theme, toggleTheme } = useTheme();
   const darkMode = theme === "dark";
 
   return (
     <motion.div
-      className={`min-h-[100dvh] overflow-x-hidden transition-colors duration-300 ${
+      className={`min-h-[100dvh] ${pathname === "/resume" ? "overflow-x-clip" : "overflow-x-hidden"} transition-colors duration-300 ${
         darkMode ? "dark bg-[#0f1523] text-white" : "bg-[#eef3fb] text-slate-900"
       }`}
       initial={{ opacity: 0 }}

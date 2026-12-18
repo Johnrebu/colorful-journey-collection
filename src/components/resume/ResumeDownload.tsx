@@ -26,7 +26,7 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
 
   return (
     <motion.div
-      className="mt-12 mb-8"
+      className="mt-12 mb-8 print:hidden"
       data-html2canvas-ignore="true"
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
@@ -68,9 +68,10 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <motion.button
+              type="button"
               onClick={onDownload}
               disabled={isDownloading}
-              className="inline-flex items-center gap-2 px-7 py-3 bg-[#4285F4] hover:bg-[#3367D6] text-white rounded-full font-bold shadow-lg shadow-blue-500/25 disabled:opacity-60 disabled:cursor-not-allowed transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3 bg-[#4285F4] hover:bg-[#3367D6] text-white rounded-full font-bold shadow-lg shadow-blue-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60 disabled:cursor-not-allowed transition-all"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
             >
@@ -79,8 +80,10 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
             </motion.button>
 
             <motion.button
+              type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-6 py-3 border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-zinc-700 rounded-full font-bold shadow-sm transition-all"
+              disabled={isDownloading}
+              className="inline-flex items-center gap-2 px-6 py-3 border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-zinc-700 rounded-full font-bold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60 disabled:cursor-not-allowed transition-all"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
             >

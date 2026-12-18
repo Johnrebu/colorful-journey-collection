@@ -1,4 +1,4 @@
 # Current work
-- [x] Build six homepage scenes, progress navigation and preloader.
-- [x] Preserve portfolio projects, story, channels and services discovery.
-- [x] Verify desktop, mobile, reduced motion and navigation; commit changes.
+- [x] Add clear top-of-page PDF download and print controls that remain accessible while scrolling.
+- [x] Retain bottom resume controls and share the preparing state.
+- [x] Verify desktop and mobile controls, actual PDF download, dark mode, print behavior, and build checks.

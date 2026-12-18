@@ -5,6 +5,7 @@ import {
   Briefcase,
   CheckCircle2,
   Code2,
+  Download,
   ExternalLink,
   FileText,
   FolderGit2,
@@ -12,9 +13,11 @@ import {
   Globe,
   GraduationCap,
   Linkedin,
+  Loader2,
   Mail,
   MapPin,
   Phone,
+  Printer,
   Sparkles,
   Star,
 } from "lucide-react";
@@ -272,11 +275,52 @@ export default function Resume() {
   return (
     <motion.div
       className="space-y-8"
+      data-resume-page="true"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.35 }}
     >
+      <section
+        aria-label="Save your resume"
+        aria-busy={isDownloading}
+        data-html2canvas-ignore="true"
+        className="sticky top-24 z-40 rounded-2xl border border-border bg-background/95 p-4 shadow-lg backdrop-blur-xl sm:p-5 print:hidden"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground dark:text-white">
+              <FileText size={20} aria-hidden="true" /> Save my resume
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground dark:text-gray-300 sm:text-sm">
+              A4 PDF with clickable project and contact links.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleDownloadResume}
+              disabled={isDownloading}
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+            >
+              {isDownloading ? <Loader2 size={18} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Download size={18} aria-hidden="true" />}
+              {isDownloading ? "Preparing PDF…" : "Download PDF"}
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              disabled={isDownloading}
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground dark:text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+            >
+              <Printer size={18} aria-hidden="true" /> Print / Save PDF
+            </button>
+          </div>
+        </div>
+        <span className="sr-only" role="status" aria-live="polite">
+          {isDownloading ? "Preparing your resume PDF. Please wait." : ""}
+        </span>
+      </section>
+
       {/* ====== PDF-Captured Resume ====== */}
       <div
         ref={resumeRef}
