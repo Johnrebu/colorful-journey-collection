@@ -91,3 +91,42 @@ export const journey = {
   story: [{ title: "Educator Background", text: "9+ years of science teaching shaped clear communication, empathetic problem solving, and structured thinking." }, { title: "Full-Stack Transition", text: "Completed intensive full-stack Python training in 2024. A new discipline, the same curiosity." }, { title: "Full-Stack Delivery", text: "Building modern React and Python applications, from the first interaction to the systems behind it." }],
   discovery: [{ title: "My story", category: "Story", to: "/about", detail: "From science classrooms to software." }, { title: "Biography", category: "Story", to: "/bio", detail: "The people, places and ideas behind the work." }, { title: "Project collection", category: "Projects & CRM", to: "/projects", detail: "Client platforms, experiments and live builds." }, { title: "AI video gallery", category: "AI Videos & Channels", to: "/ai-videos", detail: "Generative storytelling and creative automation." }, { title: "Wikipedia-style profile", category: "Wiki & Resume", to: "/wikipedia", detail: "An encyclopedic view of my journey." }, { title: "Professional resume", category: "Wiki & Resume", to: "/resume", detail: "Experience, qualifications and PDF download." }, { title: "Chennai services", category: "Services", to: "/chennai-services", detail: "Local React and full-stack development." }, { title: "Services & packages", category: "Services", to: "/services", detail: "Web, mobile and custom engagements." }],
 };
+
+export const cinematic = {
+  name: 'Johnson T',
+  role: 'Full Stack Developer · Creative Technologist',
+  url: 'https://colorful-journey-collection.lovable.app/',
+  description: 'Explore the portfolio of Johnson T, a Full Stack Developer building modern web applications, responsive digital experiences, API integrations, and AI-powered solutions.',
+  navigation: [{ id: 'home', label: 'Home' }, { id: 'journey', label: 'Journey' }, { id: 'about', label: 'About' }, { id: 'skills', label: 'Skills' }, { id: 'projects', label: 'Projects' }, { id: 'experience', label: 'Experience' }, { id: 'contact', label: 'Contact' }],
+  chapters: [
+    { label: '01 / THE FOUNDATION', title: 'Understanding the world.', subtitle: 'Chemistry & education', text: 'Before writing code, I spent years understanding how things work through science and education.', detail: 'M.Sc. Chemistry · Bachelor of Education · 9+ years of teaching', qualities: 'Analytical thinking. Clear communication. A curiosity that never stood still.' },
+    { label: '02 / THE TRANSITION', title: 'Following a new curiosity.', subtitle: 'Discovering technology', text: 'Curiosity gradually became a passion for technology. I discovered the power of programming and the ability to transform ideas into real-world solutions.', detail: 'Python Full Stack Development · Greens Technology', qualities: 'Learning frontend, backend, databases and APIs through practical projects.' },
+    { label: '03 / THE TRANSFORMATION', title: 'Creating what comes next.', subtitle: 'Full stack development', text: 'Today, I build modern websites, applications, business platforms, and digital experiences by combining development, design, and automation.', detail: 'Frontend · Backend · APIs · Deployment', qualities: 'The discipline of science. The empathy of teaching. The possibilities of code.' },
+  ],
+  technologies: [
+    { name: 'Frontend', description: 'Interfaces that feel intuitive, considered, and accessible.', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vite', 'Next.js', 'Tailwind CSS'] },
+    { name: 'Backend', description: 'The application logic and services behind the experience.', items: ['Python', 'Django', 'Node.js', 'REST APIs'] },
+    { name: 'Data & Integration', description: 'Connecting information, identities, and useful services.', items: ['SQL', 'Lovable Cloud', 'API Integration', 'Authentication', 'Data Management'] },
+    { name: 'Design & CMS', description: 'Thoughtful visual systems and content-focused websites.', items: ['Figma', 'UI/UX Design', 'WordPress', 'Responsive Design'] },
+    { name: 'AI & Automation', description: 'Creative workflows that connect tools and reduce repetitive work.', items: ['n8n', 'AI Integrations', 'Workflow Automation', 'AI Content Tools'] },
+  ],
+  projects: [
+    { title: 'Money Pechu', category: 'Financial Media Platform', description: 'A digital financial media platform delivering financial information, news, educational content, and market-related insights.', contribution: 'Responsive interfaces and content-driven digital experiences.', tags: ['Frontend', 'Content architecture', 'Responsive UI'], url: 'https://moneypechu.com/', image: 'money', github: '' },
+    { title: 'Tiffin Coffee Range', category: 'Business Website', description: 'A modern business website designed to establish a professional digital presence and communicate the brand’s products and services.', contribution: 'Responsive frontend, modern UI implementation, and business-oriented user experience.', tags: ['Responsive design', 'Business website', 'UI development'], url: 'https://tiffincoffeerange.com/', image: 'placeholder', github: 'https://github.com/Johnrebu/TiffinCoffeeRange' },
+    { title: 'Lead Hub CRM', category: 'CRM / Business Application', description: 'A lead management platform designed to support business operations, organize leads, and improve visibility into sales workflows.', contribution: 'Dashboard interfaces, lead management workflows, and data integration.', tags: ['React', 'Python', 'Database integration'], url: 'https://crm.tiffincoffeerange.com/', image: 'crm', github: 'https://github.com/Johnrebu/lead-hub' },
+    { title: 'Personal Portfolio', category: 'Creative Development', description: 'My personal digital space showcasing my professional journey, development capabilities, and selected work.', contribution: 'Design, full-stack presentation, interactive storytelling, and deployment.', tags: ['React', 'TypeScript', 'GSAP'], url: 'https://colorful-journey-collection.lovable.app/', image: 'portfolio', github: 'https://github.com/Johnrebu/colorful-journey-collection' },
+  ],
+  process: [
+    { title: 'Discovery', text: 'Understanding the problem and defining the solution.' },
+    { title: 'Design', text: 'Creating user-friendly interfaces and experiences.' },
+    { title: 'Development', text: 'Building frontend and backend functionality.' },
+    { title: 'Integration', text: 'Connecting APIs, databases, and external services.' },
+    { title: 'Optimization', text: 'Improving usability, responsiveness, and performance.' },
+    { title: 'Deployment', text: 'Taking applications from development to production.' },
+  ],
+  experience: [
+    { label: 'BUILDING', title: 'Full Stack Development', organization: 'Aionion Group', text: 'Website and application development, frontend and backend work, API integrations, and technical problem-solving.' },
+    { label: 'THE FOUNDATION', title: 'Chemistry Teacher', organization: '9+ years in education', text: 'Explaining scientific concepts, analytical thinking, communication, mentoring, and knowledge sharing.' },
+    { label: 'THE TRANSITION', title: 'Python Full Stack Development', organization: 'Greens Technology', text: 'Development training focused on frontend, backend, databases, and practical projects.' },
+  ],
+};

@@ -17,12 +17,14 @@ import {
 
 interface ContactFormProps {
   className?: string;
+  cinematic?: boolean;
 }
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters" }).max(50),
   email: z.string().email({ message: "Please enter a valid email address" }),
   phone: z.string().optional(),
+  subject: z.string().max(100, { message: "Subject must be 100 characters or fewer" }).optional(),
   message: z.string().min(10, { message: "Message must be at least 10 characters" }),
   // Honeypot – hidden from humans, must remain empty.
   website: z.string().max(0).optional(),
@@ -30,7 +32,7 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const ContactForm = ({ className }: ContactFormProps) => {
+const ContactForm = ({ className, cinematic = false }: ContactFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const isDark = className?.includes("dark-theme");
@@ -46,6 +48,7 @@ const ContactForm = ({ className }: ContactFormProps) => {
       name: "",
       email: "",
       phone: "",
+      subject: "",
       message: "",
       website: "",
     },
@@ -77,7 +80,7 @@ const ContactForm = ({ className }: ContactFormProps) => {
             name: values.name,
             email: values.email,
             phone: values.phone || "",
-            message: values.message,
+            message: cinematic && values.subject ? `Subject: ${values.subject}\n\n${values.message}` : values.message,
             website: values.website ?? "",
             elapsedMs: Date.now() - mountedAt.current,
           },
@@ -92,7 +95,7 @@ const ContactForm = ({ className }: ContactFormProps) => {
     }
 
     // 2. Direct API submission fallback to FormSubmit (delivers directly to johnchemist91@gmail.com)
-    if (!success) {
+    if (!success && !cinematic) {
       try {
         const res = await fetch("https://formsubmit.co/ajax/johnchemist91@gmail.com", {
           method: "POST",
@@ -122,7 +125,7 @@ const ContactForm = ({ className }: ContactFormProps) => {
     }
 
     // 3. Mailto link fallback if all API calls fail
-    if (!success) {
+    if (!success && !cinematic) {
       const subject = encodeURIComponent(`Portfolio Inquiry from ${values.name}`);
       const body = encodeURIComponent(
         `Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone || "Not provided"}\n\nMessage:\n${values.message}`
@@ -181,7 +184,7 @@ const ContactForm = ({ className }: ContactFormProps) => {
   const isDisabled = isSubmitting;
   const errorCount = Object.keys(errors).filter((k) => k !== "website").length;
   const showErrorSummary = form.formState.submitCount > 0 && errorCount > 0;
-  const labelClasses = "sr-only";
+  const labelClasses = cinematic ? "cine-form-label" : "sr-only";
   const msgProps = { role: "alert" as const, "aria-live": "assertive" as const };
 
   return (
@@ -252,7 +255,9 @@ const ContactForm = ({ className }: ContactFormProps) => {
           )}
         />
 
-        <FormField
+        {cinematic ? <FormField control={form.control} name="subject" render={({ field }) => (
+          <FormItem><FormLabel>Subject (optional)</FormLabel><FormControl><input placeholder="What would you like to build?" className={inputClasses} {...field} /></FormControl><FormMessage className={messageClassName} {...msgProps} /></FormItem>
+        )} /> : <FormField
           control={form.control}
           name="phone"
           render={({ field }) => (
@@ -270,7 +275,7 @@ const ContactForm = ({ className }: ContactFormProps) => {
               <FormMessage className={messageClassName} {...msgProps} />
             </FormItem>
           )}
-        />
+        />}
 
         <FormField
           control={form.control}

@@ -18,7 +18,7 @@ const Layout = () => {
 
   return (
     <motion.div
-      className={`min-h-[100dvh] ${pathname === "/resume" ? "overflow-x-clip" : "overflow-x-hidden"} transition-colors duration-300 ${
+      className={`min-h-[100dvh] ${(pathname === "/resume" || isJourney) ? "overflow-x-clip" : "overflow-x-hidden"} transition-colors duration-300 ${
         darkMode ? "dark bg-[#0f1523] text-white" : "bg-[#eef3fb] text-slate-900"
       }`}
       initial={{ opacity: 0 }}
@@ -27,7 +27,7 @@ const Layout = () => {
     >
       <Toaster position="top-right" richColors closeButton />
 
-      <Header profileImageUrl={profileImageUrl} darkMode={darkMode} toggleDarkMode={toggleTheme} />
+      {!isJourney && <Header profileImageUrl={profileImageUrl} darkMode={darkMode} toggleDarkMode={toggleTheme} />}
 
       <main className={isJourney ? "relative z-10 w-full" : "relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 md:pb-10 pt-28 sm:px-6 lg:px-8"}>
         <AnimatedRoutes />

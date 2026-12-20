@@ -1,19 +1,13 @@
-import { useRef } from "react";
-import useSeo from "@/hooks/useSeo";
-import { getPersonSchema, getWebsiteSchema } from "@/lib/seo";
-import Preloader from "@/components/home/stack-journey/Preloader";
-import ScrollProgress from "@/components/home/stack-journey/ScrollProgress";
-import SurfaceHero from "@/components/home/stack-journey/SurfaceHero";
-import FrontendScene from "@/components/home/stack-journey/FrontendScene";
-import ApiScene from "@/components/home/stack-journey/ApiScene";
-import DatabaseScene from "@/components/home/stack-journey/DatabaseScene";
-import ProjectsStrip from "@/components/home/stack-journey/ProjectsStrip";
-import Discovery from "@/components/home/stack-journey/Discovery";
-import Contact from "@/components/home/stack-journey/Contact";
-import useJourneyMotion from "@/components/home/stack-journey/useJourneyMotion";
+import { useRef } from 'react';
+import useSeo from '@/hooks/useSeo';
+import { getPersonSchema, getWebsiteSchema } from '@/lib/seo';
+import { cinematic } from '@/data/stackJourneyData';
+import CinematicHeader from '@/components/home/stack-journey/CinematicHeader';
+import { CinematicHero, ProfessionalJourney, AboutScene, TechnologyScene, FeaturedWork, BuildProcess, ExperienceScene, BeyondScene, CinematicContact } from '@/components/home/stack-journey/CinematicScenes';
+import useCinematicMotion from '@/components/home/stack-journey/useCinematicMotion';
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
-  useJourneyMotion(root);
-  useSeo({ title: "Johnson T | Full-Stack Software Engineer", description: "Johnson T is a Full-Stack Software Engineer specializing in React, TypeScript, Python, and modern web applications. Explore projects, skills, and background.", keywords: "Johnson T portfolio, full stack software engineer, React developer, Python developer, Chennai software developer", ogUrl: "https://colorful-journey-collection.lovable.app/", structuredData: { "@context": "https://schema.org", "@graph": [getPersonSchema(), getWebsiteSchema()] }, breadcrumbs: [{ name: "Home", url: "/" }] });
-  return <div ref={root} className="stack-journey"><Preloader /><ScrollProgress /><SurfaceHero /><FrontendScene /><ApiScene /><DatabaseScene /><ProjectsStrip /><Discovery /><Contact /></div>;
+  useCinematicMotion(root);
+  useSeo({ title: `${cinematic.name} | Full Stack Developer & Creative Technologist`, description: cinematic.description, ogUrl: cinematic.url, structuredData: { '@context': 'https://schema.org', '@graph': [{ ...getPersonSchema(), name: cinematic.name, url: cinematic.url, jobTitle: 'Full Stack Developer & Creative Technologist' }, { ...getWebsiteSchema(), url: cinematic.url }] }, breadcrumbs: [{ name: 'Home', url: '/' }] });
+  return <div ref={root} className="cinematic-portfolio"><a href="#journey" className="cine-skip">Skip to the journey</a><CinematicHeader/><CinematicHero/><ProfessionalJourney/><AboutScene/><TechnologyScene/><FeaturedWork/><BuildProcess/><ExperienceScene/><BeyondScene/><CinematicContact/></div>;
 }
