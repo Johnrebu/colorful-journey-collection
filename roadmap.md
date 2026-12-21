@@ -9,3 +9,8 @@
 - [ ] Preserve existing page access, project collection, story video, contact delivery, and resume downloads.
 - [ ] Verify desktop/tablet/mobile, keyboard navigation, reduced motion, form states, links, and search metadata.
 - [x] Confirm the preferred production address: current Lovable address.
+
+## Portfolio AI assistant
+- [x] Connect the existing chat to a portfolio-grounded AI Gateway function.
+- [x] Add streaming answers, source links, input limits and safe errors.
+- [ ] Verify live AI replies and desktop/mobile chat.

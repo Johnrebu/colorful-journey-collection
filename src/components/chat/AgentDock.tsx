@@ -43,15 +43,16 @@ export function AgentDock({
   }
 
   async function submitMessage() {
+    if (isWorking || mode === "working") return;
     const nextMessage = message.trim();
     if (!nextMessage) {
       openComposer();
       return;
     }
-    setMessage("");
+    if (nextMessage.length > 1000) return;
     setMode("working");
-    await onMessageSubmit?.(nextMessage);
-    setMode("idle");
+    try { await onMessageSubmit?.(nextMessage); setMessage(""); }
+    finally { setMode("composing"); window.requestAnimationFrame(() => textareaRef.current?.focus()); }
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -102,6 +103,7 @@ export function AgentDock({
             </AnimatePresence>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
+            {onVoiceClick && <>
             <DockButton
               icon={<Mic className="size-4 text-[#EA4335]" />}
               label="Voice"
@@ -109,6 +111,7 @@ export function AgentDock({
               onClick={onVoiceClick}
               type="button"
             />
+            </>}
             <DockButton
               icon={
                 mode === "composing" ? (
@@ -120,6 +123,7 @@ export function AgentDock({
               label={mode === "composing" ? "Send" : "Chat"}
               shortcut="C"
               type="submit"
+              disabled={isWorking || mode === "working"}
             />
           </div>
         </div>
@@ -144,6 +148,8 @@ export function AgentDock({
             </button>
             <textarea
               aria-label="Message agent"
+              maxLength={1000}
+              disabled={isWorking || mode === "working"}
               className="h-24 w-full resize-none bg-transparent px-2.5 py-2 pr-9 text-sm leading-6 outline-none placeholder:text-slate-500 text-slate-100"
               onChange={(event) => setMessage(event.target.value)}
               onKeyDown={handleTextareaKeyDown}
@@ -164,17 +170,20 @@ function DockButton({
   shortcut,
   type = "button",
   onClick,
+  disabled = false,
 }: {
   icon: ReactNode;
   label: string;
   shortcut: string;
   type?: "button" | "submit";
   onClick?: () => void;
+  disabled?: boolean;
 }) {
   return (
     <button
       className="flex h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-slate-200 hover:bg-white/10 transition-all active:scale-95"
       onClick={onClick}
+      disabled={disabled}
       type={type}
     >
       <span className="size-4 flex items-center justify-center">{icon}</span>

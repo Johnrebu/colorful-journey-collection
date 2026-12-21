@@ -8,10 +8,12 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync:portfolio": "bun scripts/sync-portfolio-knowledge.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
+    "@lovable.dev/ai-gateway": "^0.3.8",
     "@lovable.dev/mcp-js": "^0.24.0",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-alert-dialog": "^1.1.1",

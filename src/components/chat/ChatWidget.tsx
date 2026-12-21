@@ -1,7 +1,8 @@
 import React, { useState, Suspense, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { askPortfolio, questionSchema } from "@/lib/chat/portfolioAi";
 import { useIsMobile } from "@/hooks/use-mobile";
 import AgentDock from "./AgentDock";
 import {
@@ -26,79 +27,20 @@ interface Message {
   text: string;
   isBot: boolean;
   timestamp: Date;
+  isAi?: boolean;
 }
 
-let knowledgeModule: any = null;
-let intentsModule: any = null;
-
-const loadChatModules = async () => {
-  if (!knowledgeModule || !intentsModule) {
-    const [knowledge, intents] = await Promise.all([
-      import("@/lib/chat/knowledge"),
-      import("@/lib/chat/intents"),
-    ]);
-    knowledgeModule = knowledge;
-    intentsModule = intents;
-  }
-  return { knowledge: knowledgeModule, intents: intentsModule };
-};
-
 const getContextualPrompts = async (pathname: string): Promise<string[]> => {
-  try {
-    if (!knowledgeModule) {
-      const { knowledge } = await loadChatModules();
-      return knowledge.getSuggestedPrompts(pathname);
-    }
-    return knowledgeModule.getSuggestedPrompts(pathname);
-  } catch (error) {
-    console.error("Error loading prompts:", error);
-    return pathname === "/bio"
-      ? [
-          "Tell me about your journey",
-          "What are your interests?",
-          "Where are you based?",
-        ]
-      : [
-          "Tell me about yourself",
-          "What are your skills?",
-          "Show me your projects",
-        ];
-  }
-};
-
-const getBotResponse = async (
-  message: string,
-  pathname: string,
-  previousIntent?: string | null
-): Promise<{ response: string; intent: string }> => {
-  try {
-    if (!intentsModule) {
-      await loadChatModules();
-    }
-
-    const reply = intentsModule.generateChatReply(message, pathname, {
-      previousIntent: previousIntent || null,
-    });
-
-    return {
-      response: reply.response,
-      intent: reply.intent,
-    };
-  } catch (error) {
-    console.error("Error generating bot response:", error);
-    return {
-      response:
-        "I can help with Johnson's portfolio and also practical learning, interview, and career advice. Try asking: 'Create a 30-day frontend roadmap.'",
-      intent: "default",
-    };
-  }
+  if (pathname === "/projects") return ["Tell me about Lead Hub CRM", "Which projects use React?", "Share Johnson’s live project links"];
+  if (pathname === "/resume" || pathname === "/bio") return ["Summarize Johnson’s experience", "How did Johnson move from teaching to IT?", "What is Johnson’s education?"];
+  return ["What are Johnson’s main skills?", "Tell me about Johnson’s experience", "Which projects has Johnson built?", "How can I contact Johnson?"];
 };
 
 const ChatContent = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
-      text: "Hi! I'm Johnson's assistant. I can answer about Johnson's portfolio and also give practical guidance on learning, interviews, and career growth. What would you like to ask?",
+      text: "Hi! I’m Johnson’s AI portfolio assistant. Ask me about his experience, skills, education, or projects. My answers use his public portfolio, and I’ll tell you when information isn’t available.",
       isBot: true,
       timestamp: new Date(),
     },
@@ -106,8 +48,9 @@ const ChatContent = () => {
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [contextualPrompts, setContextualPrompts] = useState<string[]>([]);
-  const [modulesLoaded, setModulesLoaded] = useState(false);
-  const [lastIntent, setLastIntent] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const [failedQuestion, setFailedQuestion] = useState("");
+  const sendingRef = useRef(false);
   const location = useLocation();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -124,62 +67,24 @@ const ChatContent = () => {
   }, [location.pathname]);
 
   const handleSendMessage = async (text?: string) => {
-    const messageText = text || inputValue.trim();
-    if (!messageText) return;
-
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      text: messageText,
-      isBot: false,
-      timestamp: new Date(),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setInputValue("");
-    setIsTyping(true);
-
+    if (sendingRef.current) return;
+    const parsed = questionSchema.safeParse(text || inputValue);
+    if (!parsed.success) { setError(parsed.error.issues[0].message); return; }
+    const question = parsed.data;
+    sendingRef.current = true;
+    setError(""); setFailedQuestion(""); setIsTyping(true); setInputValue("");
+    const id = crypto.randomUUID();
+    const history = messages.filter(m => m.id !== "1" && m.text.trim()).map(m => ({ role: m.isBot ? "assistant" as const : "user" as const, content: m.text }));
+    setMessages(prev => [...prev, {id: crypto.randomUUID(), text: question, isBot: false, timestamp: new Date()}, {id, text: "", isBot: true, isAi: true, timestamp: new Date()}]);
     try {
-      if (!modulesLoaded) {
-        await loadChatModules();
-        setModulesLoaded(true);
-      }
-
-      setTimeout(async () => {
-        try {
-          const botReply = await getBotResponse(messageText, location.pathname, lastIntent);
-          const botResponse: Message = {
-            id: (Date.now() + 1).toString(),
-            text: botReply.response,
-            isBot: true,
-            timestamp: new Date(),
-          };
-
-          setMessages((prev) => [...prev, botResponse]);
-          setLastIntent(botReply.intent);
-          setIsTyping(false);
-        } catch (error) {
-          console.error("Error in bot response:", error);
-          const errorResponse: Message = {
-            id: (Date.now() + 1).toString(),
-            text: "I'm having trouble processing that right now. Please try asking about Johnson's background, projects, or experience.",
-            isBot: true,
-            timestamp: new Date(),
-          };
-          setMessages((prev) => [...prev, errorResponse]);
-          setIsTyping(false);
-        }
-      }, 700);
-    } catch (error) {
-      console.error("Error loading chat modules:", error);
-      setIsTyping(false);
-    }
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSendMessage();
-    }
+      await askPortfolio([...history, {role:"user",content:question}], delta => {
+        setMessages(prev => prev.map(m => m.id === id ? {...m,text:m.text + delta} : m));
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "The assistant is unavailable. Please try again later.");
+      setFailedQuestion(question);
+      setMessages(prev => prev.filter(m => m.id !== id || m.text.length > 0));
+    } finally { sendingRef.current = false; setIsTyping(false); }
   };
 
   const quickQuestionsRef = useRef<HTMLDivElement>(null);
@@ -242,6 +147,7 @@ const ChatContent = () => {
               key={index}
               variant="outline"
               size="sm"
+              disabled={isTyping}
               onClick={() => {
                 if (!isDragging) {
                   handleSendMessage(prompt);
@@ -261,7 +167,7 @@ const ChatContent = () => {
         data-vaul-no-drag
       >
         <div className="space-y-4">
-          {messages.map((message) => (
+          {messages.filter(message => message.text).map((message) => (
             <motion.div
               key={message.id}
               initial={{ opacity: 0, y: 10 }}
@@ -275,7 +181,8 @@ const ChatContent = () => {
                     : "bg-gradient-to-r from-[#4285F4] via-[#EA4335] to-[#34A853] text-white rounded-tr-sm"
                 }`}
               >
-                <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.text}</p>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">{message.text}</p>
+                {message.isAi && <nav aria-label="Portfolio sources" className="mt-3 flex flex-wrap gap-3 border-t border-border pt-2 text-xs"><Link className="underline" to="/resume">Experience & skills</Link><Link className="underline" to="/projects">Projects</Link><Link className="underline" to="/about">About Johnson</Link></nav>}
               </div>
             </motion.div>
           ))}
@@ -289,7 +196,7 @@ const ChatContent = () => {
               <div className="rounded-2xl rounded-tl-sm border border-slate-200 bg-white p-3 text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
                 <div className="flex items-center space-x-1.5">
                   <Loader2 className="w-4 h-4 animate-spin text-[#4285F4]" />
-                  <span className="text-sm font-medium">Typing...</span>
+                  <span className="text-sm font-medium" role="status">Answering from the portfolio…</span>
                 </div>
               </div>
             </motion.div>
@@ -298,6 +205,8 @@ const ChatContent = () => {
         </div>
       </div>
 
+      <p className="sr-only" aria-live="polite">{!isTyping && messages.some(m => m.isAi) ? "AI answer ready." : ""}</p>
+      {error && <div className="px-4 py-3 text-sm text-destructive" role="alert"><p>{error}</p>{failedQuestion && <Button variant="outline" size="sm" className="mt-2" disabled={isTyping} onClick={() => handleSendMessage(failedQuestion)}>Try again</Button>}</div>}
       {/* Input Area with AgentDock */}
       <div className="p-3 border-t border-slate-200 dark:border-zinc-700 flex-shrink-0 bg-white dark:bg-zinc-950">
         <AgentDock
@@ -309,10 +218,9 @@ const ChatContent = () => {
           onMessageSubmit={async (msg) => {
             await handleSendMessage(msg);
           }}
-          onVoiceClick={() => {
-            handleSendMessage("What are Johnson's top skills and projects?");
-          }}
+
         />
+        <p className="mt-2 text-center text-xs text-muted-foreground">AI-generated from public portfolio content. Please don’t share private information.</p>
       </div>
     </div>
   );
@@ -365,7 +273,7 @@ const ChatWidget = () => {
         <DrawerContent className="z-50 border-slate-200 bg-white/95 backdrop-blur-xl dark:border-zinc-700 dark:bg-zinc-950/95 h-[85dvh] max-h-[85dvh] flex flex-col p-0 rounded-t-2xl">
           <DrawerHeader className="border-b border-slate-200 pb-3 pt-2 px-4 dark:border-zinc-700 flex-shrink-0 text-left">
             <DrawerTitle className="flex items-center justify-between font-display text-slate-900 dark:text-white text-base">
-              <span>Chat with me</span>
+              <span>Ask about Johnson</span>
               <span className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#4285F4]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#EA4335]" />
@@ -391,7 +299,7 @@ const ChatWidget = () => {
       >
         <SheetHeader className="border-b border-slate-200 p-4 dark:border-zinc-700 flex-shrink-0 text-left">
           <SheetTitle className="flex items-center justify-between font-display text-slate-900 dark:text-white text-base">
-            <span>Chat with me</span>
+            <span>Ask about Johnson</span>
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#4285F4]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#EA4335]" />
