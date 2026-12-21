@@ -2,14 +2,19 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, ArrowUp, Code2, FlaskConical, Sparkles, Layers3, Database, Palette, GitBranch } from 'lucide-react';
 import { cinematic, journey } from '@/data/stackJourneyData';
-import forest from '@/assets/cinematic-forest.webp.asset.json';
-import mobileForest from '@/assets/cinematic-forest-mobile.webp.asset.json';
-import laboratory from '@/assets/cinematic-laboratory.webp.asset.json';
-import workspace from '@/assets/cinematic-workspace.webp.asset.json';
-import money from '@/assets/project-money-pechu.webp.asset.json';
-import crm from '@/assets/project-lead-hub.webp.asset.json';
+import forestAsset from '@/assets/cinematic-forest.webp.asset.json';
+import mobileForestAsset from '@/assets/cinematic-forest-mobile.webp.asset.json';
+import laboratoryAsset from '@/assets/cinematic-laboratory.webp.asset.json';
+import workspaceAsset from '@/assets/cinematic-workspace.webp.asset.json';
+import moneyAsset from '@/assets/project-money-pechu.webp.asset.json';
+import crmAsset from '@/assets/project-lead-hub.webp.asset.json';
 import portrait from '@/images/johnson-professional.jpg';
 import ContactForm from '@/components/contact/ContactForm';
+
+// Asset pointers are served by Lovable, not by third-party SPA hosts such as Netlify.
+const [forest, mobileForest, laboratory, workspace, money, crm] = [
+  forestAsset, mobileForestAsset, laboratoryAsset, workspaceAsset, moneyAsset, crmAsset,
+].map(asset => ({ ...asset, url: new URL(asset.url, 'https://colorful-journey-collection.lovable.app').href }));
 
 function Heading({ number, label, children }: { number: string; label: string; children: React.ReactNode }) {
   return <div className="cine-section-heading" data-cine-reveal><p className="cine-label"><span>{number}</span> / {label}</p><h2>{children}</h2></div>;

@@ -1,4 +1,8 @@
 # Current work
+- [x] Fix cinematic image, screenshot, mobile image, and video poster URLs for external hosting.
+- [x] Add Netlify's asset proxy before the page fallback.
+- [x] Verify image decoding on desktop and mobile, including a Netlify-origin simulation (all 10 images loaded).
+- [ ] Verify the live Netlify update after redeployment (requires the connected Netlify deployment).
 - [x] Audit the homepage, existing pages, contact integration, resume actions, and portfolio content.
 - [x] Confirm Johnson T display name and cinematic still imagery.
 - [ ] Create the forest-green/gold visual foundation and nine-section homepage with cinematic desktop and mobile motion.
