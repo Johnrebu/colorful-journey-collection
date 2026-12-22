@@ -14,3 +14,9 @@
 - [x] Connect the existing chat to a portfolio-grounded AI Gateway function.
 - [x] Add streaming answers, source links, input limits and safe errors.
 - [x] Verify live AI replies and desktop/mobile chat, source links, input safeguards and error recovery.
+
+## Netlify chat connection
+- [x] Add public Lovable Cloud connection fallbacks when Netlify omits build variables.
+- [x] Test missing-variable connections, response safeguards, and real desktop/mobile AI answers (9 tests passed; production-copy browser checks at 1280px and 390px passed).
+- [x] Prepare the connection fix for Netlify redeployment.
+- [ ] Verify the public Netlify chat update (requires redeploying the latest connected repository version in Netlify).
