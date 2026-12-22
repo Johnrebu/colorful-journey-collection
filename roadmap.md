@@ -13,4 +13,4 @@
 ## Portfolio AI assistant
 - [x] Connect the existing chat to a portfolio-grounded AI Gateway function.
 - [x] Add streaming answers, source links, input limits and safe errors.
-- [ ] Verify live AI replies and desktop/mobile chat.
+- [x] Verify live AI replies and desktop/mobile chat, source links, input safeguards and error recovery.
