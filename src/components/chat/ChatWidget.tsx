@@ -210,7 +210,7 @@ const ChatContent = () => {
       {/* Input Area with AgentDock */}
       <div className="p-3 border-t border-slate-200 dark:border-zinc-700 flex-shrink-0 bg-white dark:bg-zinc-950">
         <AgentDock
-          agentName="Johnson's AI Agent"
+          agentName="JONEX AI"
           avatarSrc="/profile-photo.jpg"
           idleStatus="Ready to assist"
           workingStatus="Thinking..."
