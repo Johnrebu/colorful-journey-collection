@@ -8,8 +8,6 @@ export default function useCinematicMotion(root: RefObject<HTMLDivElement>) {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        gsap.from('.cine-hero-copy > *', { y: 25, opacity: 0, stagger: .1, duration: 1, ease: 'power3.out' });
-        gsap.to('.cine-hero-image', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: .8 } });
         root.current?.querySelectorAll<HTMLElement>('[data-cine-reveal]').forEach(el => {
           gsap.from(el, { y: 28, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
         });
