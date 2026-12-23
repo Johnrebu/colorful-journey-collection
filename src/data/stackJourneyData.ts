@@ -97,6 +97,18 @@ export const cinematic = {
   role: 'Full Stack Developer · Creative Technologist',
   url: 'https://colorful-journey-collection.lovable.app/',
   description: 'Explore the portfolio of Johnson T, a Full Stack Developer building modern web applications, responsive digital experiences, API integrations, and AI-powered solutions.',
+  opening: [
+    { label: 'A STORY OF CURIOSITY & CREATION', title: ['From science', 'to code.'], text: 'Johnson T · Full Stack Developer · Creative Technologist', image: 'forest' },
+    { label: '01 / THE FOUNDATION', title: ['Understanding.', 'Then creating.'], text: 'M.Sc. Chemistry · B.Ed. · 9+ years in education', image: 'laboratory' },
+    { label: '02 / THE CRAFT', title: ['Clarity.', 'Logic. Motion.'], text: 'Thoughtful interfaces. Connected systems. Meaningful experiences.', image: 'workspace' },
+    { label: '03 / THE NEXT CHAPTER', title: ['Built with', 'curiosity.'], text: 'Web platforms, CRM systems, and AI-powered experiences.', image: 'forest' },
+  ],
+  practice: [
+    { title: 'Base', value: 'Chennai, Tamil Nadu, India' },
+    { title: 'Foundation', value: 'M.Sc. Chemistry · 9+ years teaching' },
+    { title: 'Stack', value: 'React, TypeScript, Python, Django, SQL' },
+    { title: 'Focus', value: 'Web platforms, CRMs, AI automation' },
+  ],
   navigation: [{ id: 'home', label: 'Home' }, { id: 'journey', label: 'Journey' }, { id: 'about', label: 'About' }, { id: 'skills', label: 'Skills' }, { id: 'projects', label: 'Projects' }, { id: 'experience', label: 'Experience' }, { id: 'contact', label: 'Contact' }],
   chapters: [
     { label: '01 / THE FOUNDATION', title: 'Understanding the world.', subtitle: 'Chemistry & education', text: 'Before writing code, I spent years understanding how things work through science and education.', detail: 'M.Sc. Chemistry · Bachelor of Education · 9+ years of teaching', qualities: 'Analytical thinking. Clear communication. A curiosity that never stood still.' },
