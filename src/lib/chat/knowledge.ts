@@ -1,4 +1,5 @@
 // Portfolio knowledge base - dynamically imported for performance
+import { additionalProjects } from "../../data/additionalProjects";
 export const portfolioData = {
   profile: {
     name: "Johnson",
@@ -51,6 +52,14 @@ export const portfolioData = {
   },
 
   projects: [
+    ...additionalProjects.map((project) => ({
+      name: project.name,
+      stack: project.tech,
+      description: project.summary,
+      url: project.live,
+      github: project.github,
+      keywords: project.topics,
+    })),
     {
       name: "Money Pechu Events",
       stack: ["React", "TypeScript", "Tailwind CSS"],
@@ -74,14 +83,6 @@ export const portfolioData = {
       url: "https://crm.tiffincoffeerange.com/",
       github: "https://github.com/Johnrebu/lead-hub",
       keywords: ["crm", "tiffin coffee", "enterprise", "dashboard"],
-    },
-    {
-      name: "Dalphina Academy",
-      stack: ["React", "TypeScript", "Tailwind CSS"],
-      description: "Educational academy portal presenting curriculums and student enrollment pathways",
-      url: "https://dalphinaacademy.netlify.app/",
-      github: "https://github.com/Johnrebu/iragu-foundation-support",
-      keywords: ["dalphina", "academy", "education", "courses"],
     },
     {
       name: "Tiffin Coffee Range Main Site",

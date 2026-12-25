@@ -295,6 +295,65 @@ export const portfolioContent = {
       ]
     },
     {
+      "name": "Iragu Foundation Support",
+      "stack": [
+        "TypeScript",
+        "Education website"
+      ],
+      "description": "Education website currently presented as Dalphina Academy, showcasing handwriting improvement courses and its Impressive Font+ program.",
+      "url": "https://iragu-foundation-support.vercel.app/",
+      "github": "https://github.com/Johnrebu/iragu-foundation-support",
+      "keywords": [
+        "education",
+        "handwriting",
+        "website"
+      ]
+    },
+    {
+      "name": "Theos Digital",
+      "stack": [
+        "TypeScript",
+        "Agency website"
+      ],
+      "description": "Creative agency website presenting research-led branding, design, digital experiences, and performance marketing services.",
+      "url": "https://theosdigital.co/",
+      "github": "https://github.com/jenishajeni141-ship-it/greenline-story-studio",
+      "keywords": [
+        "branding",
+        "design",
+        "digital-agency"
+      ]
+    },
+    {
+      "name": "Money Pechu Happy Pockets",
+      "stack": [
+        "React",
+        "TypeScript"
+      ],
+      "description": "Tamil financial literacy and investment news platform with market coverage, SIP calculators, financial guides, and an interactive journal reading experience.",
+      "url": "https://money-pechu-happy-pockets.lovable.app/",
+      "github": "https://github.com/Johnrebu/money-pechu-happy-pockets",
+      "keywords": [
+        "money-pechu",
+        "financial-literacy",
+        "market-news"
+      ]
+    },
+    {
+      "name": "Aionion Wealth Nexus",
+      "stack": [
+        "Financial services website"
+      ],
+      "description": "Financial services website presenting company services, investment information, and enquiry pages, separate from the Aionion Capital corporate website.",
+      "url": "https://aionion-wealth-nexus.lovable.app/",
+      "github": "https://github.com/Johnrebu/aionion-wealth-nexus",
+      "keywords": [
+        "aionion",
+        "financial-services",
+        "investment-information"
+      ]
+    },
+    {
       "name": "Money Pechu Events",
       "stack": [
         "React",
@@ -343,23 +402,6 @@ export const portfolioContent = {
         "tiffin coffee",
         "enterprise",
         "dashboard"
-      ]
-    },
-    {
-      "name": "Dalphina Academy",
-      "stack": [
-        "React",
-        "TypeScript",
-        "Tailwind CSS"
-      ],
-      "description": "Educational academy portal presenting curriculums and student enrollment pathways",
-      "url": "https://dalphinaacademy.netlify.app/",
-      "github": "https://github.com/Johnrebu/iragu-foundation-support",
-      "keywords": [
-        "dalphina",
-        "academy",
-        "education",
-        "courses"
       ]
     },
     {

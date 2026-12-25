@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import useSeo from "@/hooks/useSeo";
+import { additionalProjects } from "@/data/additionalProjects";
 import PortraitVideoShowcase from "@/components/PortraitVideoShowcase";
 
 type GitHubRepo = {
@@ -127,17 +128,6 @@ const liveClientProjects: ProjectCard[] = [
     image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=800&auto=format&fit=crop",
   },
   {
-    name: "Dalphina Academy",
-    description: "Educational academy web portal featuring course curriculums, interactive inquiry channels, student enrollment pathways, and clean mobile UX.",
-    html_url: "https://github.com/Johnrebu/iragu-foundation-support",
-    homepage: "https://dalphinaacademy.netlify.app/",
-    language: "React / TypeScript",
-    stargazers_count: 0,
-    forks_count: 0,
-    topics: ["academy", "education", "react", "live-client"],
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop",
-  },
-  {
     name: "Tiffin Coffee Range",
     description: "Official commercial website for Tiffin Coffee Range brand showcasing food & beverage offerings, outlet locations, dynamic menus, and brand experience.",
     html_url: "https://github.com/Johnrebu/TiffinCoffeeRange",
@@ -148,6 +138,16 @@ const liveClientProjects: ProjectCard[] = [
     topics: ["commercial", "brand", "full-stack", "live-client"],
     image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop",
   },
+  ...additionalProjects.map((project) => ({
+    name: project.name,
+    description: project.summary,
+    html_url: project.github,
+    homepage: project.live,
+    language: project.tech.join(" / "),
+    stargazers_count: 0,
+    forks_count: 0,
+    topics: project.topics,
+  })),
 ];
 
 const engineeringPillars = [
@@ -637,7 +637,7 @@ export default function Projects() {
           </div>
 
           <div className="rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-zinc-950/80 px-4 py-2 text-xs font-bold text-slate-800 dark:text-cyan-200 shrink-0 self-start sm:self-auto shadow-sm backdrop-blur-xl">
-            5 Live Web Deployments
+            {liveClientProjects.length} Live Web Deployments
           </div>
         </div>
 

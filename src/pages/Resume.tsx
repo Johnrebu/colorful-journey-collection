@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import useSeo from "@/hooks/useSeo";
+import { additionalProjects } from "@/data/additionalProjects";
 import ResumeDownload from "../components/resume/ResumeDownload";
 import johnImage from "@/images/johnson-professional.jpg";
 import {
@@ -45,6 +46,7 @@ const profile = {
 };
 
 const selectedProjects = [
+  ...additionalProjects,
   {
     name: "Aionion Capital Portfolio",
     summary:

@@ -1,8 +1,11 @@
 # Current work
-- [x] Upgrade the homepage opening with cinematic still-image storytelling and a practice fact strip.
-- [x] Replace selected work with layered desktop project sheets and accessible vertical mobile projects.
-- [x] Verify desktop, tablet, mobile, reduced motion, navigation, project links, and image loading.
-- [x] Save the verified homepage update.
+- [x] Add four owner-confirmed projects to the project collection and resume, replacing the duplicate Iragu repository entry.
+- [x] Refresh and deploy portfolio assistant content; regenerate MCP project content for the next publish.
+- [x] Verify desktop and mobile project links, resume PDF, and assistant answers.
+- [x] Save the verified project additions.
+- [x] Apply the owner-confirmed Wealth Nexus financial services website description across project and resume content.
+- [x] Refresh and verify the assistant after the Wealth Nexus clarification.
 
 # Waiting on external deployment
+- [ ] Publish the updated MCP project tools when the owner authorizes publishing.
 - [ ] Verify live Netlify image and AI chat updates after the owner redeploys the connected repository.
