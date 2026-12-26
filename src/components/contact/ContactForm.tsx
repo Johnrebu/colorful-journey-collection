@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import React, { useRef, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { deliverContact, emailDraftLink } from "./contactDelivery";
 import ContactSuccessMessage from "./ContactSuccessMessage";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -35,6 +35,7 @@ type FormValues = z.infer<typeof formSchema>;
 const ContactForm = ({ className, cinematic = false }: ContactFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
   const isDark = className?.includes("dark-theme");
   const isGoogle = className?.includes("google-theme");
   const mountedAt = useRef(Date.now());
@@ -56,6 +57,7 @@ const ContactForm = ({ className, cinematic = false }: ContactFormProps) => {
 
   const onSubmit = async (values: FormValues) => {
     setIsSubmitting(true);
+    setDeliveryFailed(false);
 
     // Honeypot anti-spam check
     if (values.website && values.website.trim() !== "") {
@@ -64,75 +66,7 @@ const ContactForm = ({ className, cinematic = false }: ContactFormProps) => {
       return;
     }
 
-    let success = false;
-
-    // 1. Try Supabase Edge Function if real URL configured
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || "";
-    const isSupabaseConfigured =
-      Boolean(supabaseUrl) &&
-      !supabaseUrl.includes("placeholder-project") &&
-      !supabaseUrl.includes("placeholder");
-
-    if (isSupabaseConfigured) {
-      try {
-        const { error } = await supabase.functions.invoke("send-contact-email", {
-          body: {
-            name: values.name,
-            email: values.email,
-            phone: values.phone || "",
-            message: cinematic && values.subject ? `Subject: ${values.subject}\n\n${values.message}` : values.message,
-            website: values.website ?? "",
-            elapsedMs: Date.now() - mountedAt.current,
-          },
-        });
-
-        if (!error) {
-          success = true;
-        }
-      } catch (err) {
-        console.warn("Supabase edge function call failed, falling back to direct endpoint", err);
-      }
-    }
-
-    // 2. Direct API submission fallback to FormSubmit (delivers directly to johnchemist91@gmail.com)
-    if (!success && !cinematic) {
-      try {
-        const res = await fetch("https://formsubmit.co/ajax/johnchemist91@gmail.com", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-          },
-          body: JSON.stringify({
-            name: values.name,
-            email: values.email,
-            phone: values.phone || "Not provided",
-            message: values.message,
-            _subject: `New Portfolio Inquiry from ${values.name}`,
-            _captcha: "false",
-          }),
-        });
-
-        if (res.ok) {
-          const data = await res.json().catch(() => null);
-          if (res.status === 200 || (data && (data.success === "true" || data.success === true))) {
-            success = true;
-          }
-        }
-      } catch (err) {
-        console.warn("Direct endpoint submission failed, initiating mailto fallback", err);
-      }
-    }
-
-    // 3. Mailto link fallback if all API calls fail
-    if (!success && !cinematic) {
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${values.name}`);
-      const body = encodeURIComponent(
-        `Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone || "Not provided"}\n\nMessage:\n${values.message}`
-      );
-      window.location.href = `mailto:johnchemist91@gmail.com?subject=${subject}&body=${body}`;
-      success = true;
-    }
+    const success = await deliverContact(values as FormValues & { name: string; email: string; message: string }, Date.now() - mountedAt.current);
 
     if (success) {
       toast.success("Message sent successfully!");
@@ -141,7 +75,7 @@ const ContactForm = ({ className, cinematic = false }: ContactFormProps) => {
       form.reset();
       mountedAt.current = Date.now();
     } else {
-      toast.error("Failed to send message. Please try again or email directly.");
+      setDeliveryFailed(true);
       setIsSubmitting(false);
     }
   };
@@ -193,6 +127,19 @@ const ContactForm = ({ className, cinematic = false }: ContactFormProps) => {
         <div aria-live="polite" className="sr-only">
           {isSubmitting ? "Sending your message" : ""}
         </div>
+
+        {deliveryFailed && (
+          <div role="alert" className={`rounded-lg border p-4 text-sm ${isDark ? "border-white/30 text-white" : "border-slate-300 text-slate-800"}`}>
+            <p>Your message hasn’t been sent. Your details are still here; try again or open an email draft below.</p>
+            <a
+              href={emailDraftLink(form.getValues() as FormValues & { name: string; email: string; message: string })}
+              className="mt-3 inline-block font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Open email draft
+            </a>
+            <p className="mt-2">Send the draft from your email app to complete delivery. If no app opens, email johnchemist91@gmail.com directly.</p>
+          </div>
+        )}
 
         {showErrorSummary && (
           <p role="alert" className={`text-sm ${messageClassName}`}>

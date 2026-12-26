@@ -1,4 +1,6 @@
 # Current work
+- [ ] Add truthful email-draft recovery to homepage and contact-page forms without losing visitor details.
+- [ ] Verify delivery recovery and confirmed-success behaviour on desktop and mobile.
 - [x] Add four owner-confirmed projects to the project collection and resume, replacing the duplicate Iragu repository entry.
 - [x] Refresh and deploy portfolio assistant content; regenerate MCP project content for the next publish.
 - [x] Verify desktop and mobile project links, resume PDF, and assistant answers.
